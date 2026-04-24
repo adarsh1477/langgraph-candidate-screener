@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Candidate Screener</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>AI Candidate Screener</h1>
+    <p class="subtitle">Powered by LangGraph + Claude</p>
+
+    <div class="inputs">
+
+      <div class="field">
+        <label for="jd">Job Description</label>
+        <textarea id="jd" placeholder="Paste the job description here..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Candidate Resume</label>
+
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('paste')">Paste Text</button>
+          <button class="tab" onclick="switchTab('upload')">Upload File</button>
+        </div>
+
+        <div id="pasteTab">
+          <textarea id="resume" placeholder="Paste the candidate's resume here..."></textarea>
+        </div>
+
+        <div id="uploadTab" class="hidden">
+          <div class="upload-box" id="uploadBox" onclick="document.getElementById('resumeFile').click()">
+            <div class="upload-icon">&#8593;</div>
+            <p>Click to upload <strong>.pdf</strong> or <strong>.txt</strong></p>
+            <p class="upload-sub">Text-based PDFs only (not scanned)</p>
+            <p id="fileName" class="file-name hidden"></p>
+          </div>
+          <input type="file" id="resumeFile" accept=".pdf,.txt" class="hidden" onchange="onFileSelect(event)" />
+        </div>
+      </div>
+
+    </div>
+
+    <button id="analyzeBtn" onclick="analyze()">Analyze Candidate</button>
+
+    <div id="loader" class="loader hidden">
+      <div class="spinner"></div>
+      <p>Running LangGraph workflow...</p>
+      <p class="sub">Node 1: Extracting skills &rarr; Node 2: Scoring candidate</p>
+    </div>
+
+    <div id="results" class="results hidden">
+
+      <div class="verdict-card" id="verdictCard">
+        <div class="score" id="overallScore"></div>
+        <div class="recommendation" id="recommendation"></div>
+        <p class="summary" id="summary"></p>
+      </div>
+
+      <div class="section">
+        <h2>Extracted Skills</h2>
+        <div class="skills-row">
+          <div>
+            <h3>Technical</h3>
+            <div id="techSkills" class="tags"></div>
+          </div>
+          <div>
+            <h3>Soft Skills</h3>
+            <div id="softSkills" class="tags"></div>
+          </div>
+          <div>
+            <h3>Experience Required</h3>
+            <div id="expYears" class="exp-badge"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Per-Skill Breakdown</h2>
+        <div id="skillBreakdown"></div>
+      </div>
+
+      <div id="rejectionSection" class="section hidden">
+        <h2>Auto-Generated Rejection Email</h2>
+        <p class="rejection-note">Score was below 40 — LangGraph routed to Node 3 automatically.</p>
+        <div id="rejectionEmail" class="email-box"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
